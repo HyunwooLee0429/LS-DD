@@ -1,0 +1,14 @@
+{
+  "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "numpy": "2.5.3",
+  "gurobi": [
+    12,
+    0,
+    3
+  ],
+  "revision": "95a01e070888e221bede9ca3e81f5ef34384434a",
+  "threads": 1,
+  "workers": 6,
+  "limit": 300
+}

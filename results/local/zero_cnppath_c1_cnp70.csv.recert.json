@@ -1,0 +1,9 @@
+{
+ "recertified_rows": 70,
+ "force": true,
+ "python": "3.12.12",
+ "gurobi": "12.0.3",
+ "git_commit": "f2c582e",
+ "git_dirty": true,
+ "started": "2026-10-01T01:44:09"
+}

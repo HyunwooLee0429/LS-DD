@@ -1,0 +1,1 @@
+{"status": "NashEqFound", "error": "", "wall": 0.002788291, "zero_wallclock": 0.002787834, "iterations": 2, "pure": false, "social_welfare_zero": -702, "x": [[0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0], [0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0]], "stderr_tail": "PATH termination 1 (n=124, nnz=318)\nPATH termination 1 (n=126, nnz=392)\n"}

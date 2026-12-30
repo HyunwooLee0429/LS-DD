@@ -1,0 +1,9 @@
+instance,n,m,status,time,zero_wallclock,iters,certified,max_regret,decomp_residual,welfare,error,raw_regret,decomposition
+Game_2_20_9,2,20,NashEqFound,0.1154,0.115351666,5,False,6.19e-06,0.0e+00,898.00,,6.19e-06,in_hull|in_hull
+Game_2_80_1,2,80,NashEqFound,0.9022,0.902207166,1,True,2.27e-13,1.4e-14,2611.00,,0.00e+00,in_hull|in_hull
+Game_2_80_2,2,80,NashEqFound,2.2530,2.253011041,1,True,2.27e-13,7.3e-15,3040.00,,0.00e+00,in_hull|in_hull
+Game_2_80_5,2,80,NashEqFound,188.5629,188.562948959,4,True,2.27e-13,5.6e-17,3191.33,,4.55e-13,in_hull|in_hull
+Game_2_80_8,2,80,NashEqFound,1.0165,1.016476709,1,True,0.00e+00,1.1e-16,3896.00,,0.00e+00,in_hull|in_hull
+Game_2_100_0,2,100,NashEqFound,3.3053,3.305267333,1,True,1.14e-12,5.2e-15,3605.00,,4.55e-13,in_hull|in_hull
+Game_2_100_1,2,100,NashEqFound,32.4714,32.4713825,7,True,2.27e-13,1.1e-16,3537.00,,4.55e-13,in_hull|in_hull
+Game_2_100_6,2,100,NashEqFound,2.4729,2.472920167,1,True,4.55e-13,1.9e-16,4154.00,,4.55e-13,in_hull|in_hull

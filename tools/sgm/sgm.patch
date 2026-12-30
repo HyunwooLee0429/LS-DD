@@ -1,0 +1,99 @@
+diff --git a/Compute_NE.py b/Compute_NE.py
+index 4f03615..e09107e 100644
+--- a/Compute_NE.py
++++ b/Compute_NE.py
+@@ -7,6 +7,9 @@ from copy import deepcopy
+ import numpy as np
+ 
+ import gurobipy as grb
++import os
++# harness: configurable wall-clock limit (the published code hard-codes 3600 s)
++TIME_LIMIT = float(os.environ.get('SGM_TIME_LIMIT', '3600'))
+ 
+ # under unix: to limit time
+ # import signal
+@@ -67,7 +70,7 @@ def IterativeSG(G,max_iter,opt_solver=1, S=[]):
+     time_aux = time()
+     ne = []
+     ne_previous = ne[:]
+-    while True and count <= max_iter and time()-time_aux<=3600:
++    while True and count <= max_iter and time()-time_aux<=TIME_LIMIT:
+         # f = open("log_ComputeOneNE.txt",'a')
+         # f.write("\n\n Processing node ... "+str(count))
+         # f.write("\nComputing equilibria of game of size "+str(Numb_stra)+" .... \n")
+@@ -149,7 +152,7 @@ def IterativeSG(G,max_iter,opt_solver=1, S=[]):
+                 # f.close()
+                 return ne, Profits, S,count,numb_back,time()-time_aux
+         count = count +1
+-    if time()-time_aux>3600:
++    if time()-time_aux>TIME_LIMIT:
+         print("Time Limit Exceeded")
+     else:
+         print(" Maximum number of iterations was attained")
+@@ -201,7 +204,7 @@ def IterativeSG_NOT_DFS(G,max_iter,opt_solver=1, S=[]):
+     ne = []
+     ne_previous = ne[:]
+     #return U_depend,U_p,Numb_stra,ne,deviator,S
+-    while True and count <= max_iter and time()-time_aux<=3600:
++    while True and count <= max_iter and time()-time_aux<=TIME_LIMIT:
+         print("\n\n Processing node ... ", count)
+         print("Computing equilibria.... \n")
+         ne_previous = ne[:]
+@@ -238,7 +241,7 @@ def IterativeSG_NOT_DFS(G,max_iter,opt_solver=1, S=[]):
+         if aux:
+             return ne, Profits, S,count,time()-time_aux
+         count = count +1
+-    if time()-time_aux>3600:
++    if time()-time_aux>TIME_LIMIT:
+         print("Time Limit Exceeded")
+     else:
+         print(" Maximum number of iterations was attained")
+@@ -454,7 +457,7 @@ def FeasibilityProblem_Gurobi(m,A_supp, U_depend,U_p,Numb_stra,m_p = None):
+     if m_p == None:
+         # initiate model
+         m_p = grb.Model("FeasibilityProblem")
+-        m_p.setParam("Threads", 2)
++        m_p.setParam("Threads", 1)
+         # no pritting of the output
+         m_p.setParam( 'OutputFlag', False )
+         # set objective function direction
+diff --git a/Initial_str.py b/Initial_str.py
+index 8cb5d6d..5d807fd 100644
+--- a/Initial_str.py
++++ b/Initial_str.py
+@@ -50,7 +50,7 @@ def InitialStrategiesII(G,opt_solver=1,social=1):
+ def PotentialNEGurobi(m, n_I, n_C, n_constr, c, Q, A, b):
+     m_Pot = grb.Model("PotentialNE")
+     m_Pot.setParam( 'OutputFlag', False )
+-    m_Pot.setParam("Threads", 2)
++    m_Pot.setParam("Threads", 1)
+     # set objective function direction
+     m_Pot.ModelSense = -1 # maximize
+     m_Pot.update()
+@@ -85,7 +85,7 @@ def PotentialNEGurobi(m, n_I, n_C, n_constr, c, Q, A, b):
+ def SocialOptimumGurobi(m, n_I, n_C, n_constr, c, Q, A, b):
+     m_SO = grb.Model("SocialOptimum")
+     m_SO.setParam( 'OutputFlag', False )
+-    m_SO.setParam("Threads", 2)
++    m_SO.setParam("Threads", 1)
+     # set objective function direction
+     m_SO.ModelSense = -1 # maximize
+     m_SO.update()
+@@ -140,7 +140,7 @@ def BestReactionGurobi(m,n_I_p,n_C_p,n_constr_p,c_p,Q_p,A_p,b_p,Profile,p,create
+         m_p = grb.Model("MIQPG")
+         # no pritting of the output
+         m_p.setParam( 'OutputFlag', False )
+-        m_p.setParam("Threads", 2)
++        m_p.setParam("Threads", 1)
+         #m_p.setParam('BarHomogeneous', 1)
+         #m_p.setParam('DualReductions',0)
+         # set objective function direction
+@@ -161,7 +161,7 @@ def BestReactionGurobi(m,n_I_p,n_C_p,n_constr_p,c_p,Q_p,A_p,b_p,Profile,p,create
+         for k in range(n_constr_p):
+             #m_p.addConstr(np.array(x).np.dot(A_p[k]), grb.GRB.LESS_EQUAL, b_p[k])
+             #m_p.addConstr(x.np.dot(A_p[k]), grb.GRB.LESS_EQUAL, b_p[k])
+-            m_p.addConstr(np.dot(A_p[k],x), grb.GRB.LESS_EQUAL, b_p[k])
++            m_p.addLConstr(np.dot(A_p[k],x), grb.GRB.LESS_EQUAL, float(np.ravel(b_p[k])[0]))
+             m_p.update()
+         if n_I_p+n_C_p ==1:
+             #QuadPart = grb.QuadExpr(x[0]*c_p[0]+ xk_Qkp*x[0]-0.5*x[0]*Q_p[p]*x[0])

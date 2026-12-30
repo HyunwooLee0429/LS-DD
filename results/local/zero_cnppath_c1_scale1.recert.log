@@ -1,0 +1,8 @@
+KP_2_200_1_s4001 True 4.55e-13 in_hull|in_hull
+KP_2_200_2_s4002 True 0.00e+00 in_hull|in_hull
+KP_2_200_4_s4004 True 7.35e-10 in_hull|in_hull
+KP_2_200_5_s4005 True 9.09e-13 in_hull|in_hull
+KP_2_200_8_s4008 False 4.31e-02 outside_hull|in_hull
+KP_2_200_9_s4009 True -4.55e-13 in_hull|in_hull
+KP_2_200_10_s4010 False 6.79e-01 outside_hull|in_hull
+certified 7 rows

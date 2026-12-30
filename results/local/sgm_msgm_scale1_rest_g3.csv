@@ -1,0 +1,11 @@
+instance,n,m,status,time,sgm_cpu_time,iters,backtracks,certified,max_regret,welfare,support
+KP_2_200_6_s4006,2,200,time_limit,360.0237,,,,,,,
+KP_2_400_4_s6004,2,400,time_limit,360.0106,,,,,,,
+KP_2_400_10_s6010,2,400,time_limit,358.9375,358.46284008026123,29,0,,,,
+KP_3_100_8_s4008,3,100,time_limit,360.0057,,,,,,,
+KP_3_200_6_s5006,3,200,time_limit,316.4364,316.2693009376526,25,0,,,,
+KP_5_50_4_s5504,5,50,time_limit,360.0048,,,,,,,
+KP_5_50_10_s5510,5,50,time_limit,360.0046,,,,,,,
+KP_5_100_8_s6008,5,100,time_limit,360.0054,,,,,,,
+KP_10_50_4_s10504,10,50,time_limit,360.0096,,,,,,,
+KP_10_50_10_s10510,10,50,time_limit,360.0069,,,,,,,

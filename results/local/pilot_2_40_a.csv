@@ -1,0 +1,6 @@
+instance,n,m,status,time,welfare,bound,gap,certified,max_regret,pdo_welfare,arcs
+Game_2_40_0,2,40,NE_nonoptimal,3600.3,1144.71,1422.36,0.1952,True,0.0e+00,1144.71,10257
+Game_2_40_1,2,40,NE,17.0,1121.96,1121.96,0.0000,True,0.0e+00,1091.37,2349
+Game_2_40_2,2,40,NE_nonoptimal,3600.3,1491.00,1622.99,0.0813,False,2.4e-06,1480.98,13874
+Game_2_40_3,2,40,NE_nonoptimal,3600.3,1564.01,1737.58,0.0999,True,1.1e-13,1564.01,8688
+Game_2_40_4,2,40,NE,0.1,1508.00,1508.00,-0.0000,True,1.1e-13,1487.00,270

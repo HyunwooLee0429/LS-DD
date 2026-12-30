@@ -1,0 +1,1 @@
+{"status": "Numerical", "error": "", "wall": 10.942260541, "zero_wallclock": 10.942259958, "iterations": 2, "pure": false, "social_welfare_zero": 6.7903865311e-313, "x": [[], [], []], "stderr_tail": "PATH termination 1 (n=1804, nnz=4972)\nPATH termination 2 (n=1806, nnz=5624)\n"}

@@ -1,0 +1,691 @@
+{
+  "Game_3_10_0": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "797"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "44/61",
+        "17/61",
+        "18/29",
+        "17/47",
+        "24/1363",
+        "11/23",
+        "27/89",
+        "9/80",
+        "17337/163760"
+      ],
+      "welfare": "566"
+    }
+  },
+  "Game_3_10_1": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "20/27",
+        "7/27",
+        "50/71",
+        "21/71"
+      ],
+      "welfare": "14279/27"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "9755/16173",
+        "51773/258768",
+        "85/432",
+        "20/27",
+        "1925/10782",
+        "2611/32346",
+        "425/486",
+        "24145/276048",
+        "50785/2041392",
+        "71/5391"
+      ],
+      "welfare": "399"
+    }
+  },
+  "Game_3_10_2": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "621"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "71/97",
+        "26/97",
+        "61/68",
+        "7/68"
+      ],
+      "welfare": "1042891/3298"
+    }
+  },
+  "Game_3_10_3": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "789"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "663"
+    }
+  },
+  "Game_3_10_4": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "667"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "536441/697593",
+        "161152/697593",
+        "466480/697593",
+        "231113/697593",
+        "540239/697593",
+        "157354/697593"
+      ],
+      "welfare": "295514507/697593"
+    }
+  },
+  "Game_3_10_5": {
+    "max": {
+      "probabilities_in_support_order": [
+        "61/91",
+        "30/91",
+        "30/31",
+        "1/31",
+        "1"
+      ],
+      "welfare": "2918754/2821"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "61/91",
+        "30/91",
+        "6/11",
+        "144/341",
+        "1/31",
+        "50/53",
+        "3/53"
+      ],
+      "welfare": "2834124/2821"
+    }
+  },
+  "Game_3_10_6": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "999"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "999"
+    }
+  },
+  "Game_3_10_7": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "787"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "44/61",
+        "17/61",
+        "1",
+        "7/11",
+        "4/11"
+      ],
+      "welfare": "649"
+    }
+  },
+  "Game_3_10_8": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "746"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "471"
+    }
+  },
+  "Game_3_10_9": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "48/83",
+        "35/83",
+        "33/62",
+        "29/62"
+      ],
+      "welfare": "1163"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "48/83",
+        "35/83",
+        "33/62",
+        "29/62"
+      ],
+      "welfare": "1163"
+    }
+  },
+  "Game_2_20_0": {
+    "max": {
+      "probabilities_in_support_order": [
+        "41/77",
+        "31/68",
+        "61/5236",
+        "73/96",
+        "709/3360",
+        "1/35"
+      ],
+      "welfare": "457"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "41/77",
+        "31/68",
+        "61/5236",
+        "55/96",
+        "1339/3360",
+        "1/35"
+      ],
+      "welfare": "28671/68"
+    }
+  },
+  "Game_2_20_1": {
+    "max": {
+      "probabilities_in_support_order": [
+        "52/85",
+        "148/425",
+        "1/25",
+        "1/2",
+        "9/34",
+        "4/17"
+      ],
+      "welfare": "11853/25"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "52/85",
+        "148/425",
+        "1/25",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "9/34",
+        "4/17",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "welfare": "11853/25"
+    }
+  },
+  "Game_2_20_2": {
+    "max": {
+      "probabilities_in_support_order": [
+        "26/41",
+        "15/41",
+        "19/32",
+        "13/32"
+      ],
+      "welfare": "21083/32"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "26/41",
+        "15/41",
+        "19/32",
+        "13/32"
+      ],
+      "welfare": "21083/32"
+    }
+  },
+  "Game_2_20_3": {
+    "max": {
+      "probabilities_in_support_order": [
+        "64/65",
+        "1/65",
+        "71/93",
+        "22/93"
+      ],
+      "welfare": "776"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "31/49",
+        "827/3185",
+        "7/65",
+        "34/79",
+        "2447/7347",
+        "22/93"
+      ],
+      "welfare": "20475/31"
+    }
+  },
+  "Game_2_20_4": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1"
+      ],
+      "welfare": "702"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1"
+      ],
+      "welfare": "702"
+    }
+  },
+  "Game_2_20_5": {
+    "max": {
+      "probabilities_in_support_order": [
+        "63/82",
+        "19/82",
+        "7/13",
+        "6/13"
+      ],
+      "welfare": "529"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "805/2542",
+        "21/68",
+        "19/82",
+        "301/2108",
+        "5/9",
+        "3/10",
+        "23/234",
+        "3/65"
+      ],
+      "welfare": "454"
+    }
+  },
+  "Game_2_20_6": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1"
+      ],
+      "welfare": "839"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1455/2627",
+        "24/95",
+        "4/37",
+        "576/6745",
+        "0",
+        "20/27",
+        "11/72",
+        "1/17",
+        "59/1998",
+        "821/45288",
+        "0"
+      ],
+      "welfare": "609"
+    }
+  },
+  "Game_2_20_7": {
+    "max": {
+      "probabilities_in_support_order": [
+        "41/50",
+        "9/50",
+        "91/92",
+        "1/92"
+      ],
+      "welfare": "787"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "67/100",
+        "9/50",
+        "3/20",
+        "8048027/8379600",
+        "5531279/192730800",
+        "80767/8030450",
+        "567/698300"
+      ],
+      "welfare": "775"
+    }
+  },
+  "Game_2_20_8": {
+    "max": {
+      "probabilities_in_support_order": [
+        "6/7",
+        "1/7",
+        "57/74",
+        "17/74"
+      ],
+      "welfare": "630"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "6/7",
+        "1/7",
+        "57/74",
+        "17/74"
+      ],
+      "welfare": "630"
+    }
+  },
+  "Game_2_20_9": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1"
+      ],
+      "welfare": "987"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1"
+      ],
+      "welfare": "830"
+    }
+  },
+  "Game_3_20_0": {
+    "max": {
+      "probabilities_in_support_order": [
+        "7/13",
+        "6/13",
+        "1",
+        "75/88",
+        "13/88"
+      ],
+      "welfare": "26917/26"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "6/13",
+        "27/95",
+        "314/1235",
+        "53/66",
+        "13/66",
+        "39/44",
+        "5/44"
+      ],
+      "welfare": "11502/13"
+    }
+  },
+  "Game_3_20_1": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "1726"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "30/49",
+        "19/49",
+        "16/19",
+        "3/19",
+        "53/80",
+        "23/78",
+        "133/3120"
+      ],
+      "welfare": "1235"
+    }
+  },
+  "Game_3_20_2": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "1698"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "24/61",
+        "49/99",
+        "674/6039",
+        "37/38",
+        "15/931",
+        "1/98",
+        "35/47",
+        "1/7",
+        "37/329"
+      ],
+      "welfare": "78816/49"
+    }
+  },
+  "Game_3_20_3": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "53/99",
+        "46/99",
+        "29/40",
+        "11/40"
+      ],
+      "welfare": "1540"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "2645/8217",
+        "37/83",
+        "1957/9702",
+        "3/98",
+        "12/29",
+        "29/98",
+        "11/40",
+        "869/56840"
+      ],
+      "welfare": "9346699/8134"
+    }
+  },
+  "Game_3_20_4": {
+    "max": {
+      "probabilities_in_support_order": [
+        "55/86",
+        "31/86",
+        "39/88",
+        "559/1320",
+        "2/15",
+        "23/29",
+        "6/29"
+      ],
+      "welfare": "65027/44"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "55/86",
+        "31/86",
+        "49/88",
+        "16/45",
+        "347/3960",
+        "15/29",
+        "14/29"
+      ],
+      "welfare": "109169/86"
+    }
+  },
+  "Game_3_20_5": {
+    "max": {
+      "probabilities_in_support_order": [
+        "50587/69702",
+        "19115/69702",
+        "28799/34851",
+        "6052/34851",
+        "32831/34851",
+        "2020/34851"
+      ],
+      "welfare": "57026360/34851"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "1511"
+    }
+  },
+  "Game_3_20_6": {
+    "max": {
+      "probabilities_in_support_order": [
+        "530812/910563",
+        "10355/29373",
+        "536408/13658445",
+        "11122/440595",
+        "157978/264357",
+        "7939550/25642629",
+        "9/97",
+        "61/75",
+        "79799/734325",
+        "2291/29373"
+      ],
+      "welfare": "39661059913/29441537"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "190/403",
+        "17/45",
+        "1/13",
+        "5/104",
+        "3737/145080",
+        "65/97",
+        "32/97",
+        "61/75",
+        "11/79",
+        "193/4650",
+        "29/4898"
+      ],
+      "welfare": "71776349/61304"
+    }
+  },
+  "Game_3_20_7": {
+    "max": {
+      "probabilities_in_support_order": [
+        "59/66",
+        "7/66",
+        "73/82",
+        "249/3608",
+        "147/3608",
+        "0",
+        "59/88",
+        "29/88"
+      ],
+      "welfare": "6342725/5412"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "19/30",
+        "11/30",
+        "24/41",
+        "1/3",
+        "10/123",
+        "11/20",
+        "9/20"
+      ],
+      "welfare": "714182/615"
+    }
+  },
+  "Game_3_20_8": {
+    "max": {
+      "probabilities_in_support_order": [
+        "60/89",
+        "29/89",
+        "811/1296",
+        "895/5184",
+        "725/5184",
+        "5/81",
+        "0",
+        "9/20",
+        "32/87",
+        "317/1740"
+      ],
+      "welfare": "1242670867/751680"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "1884191/3613155",
+        "90238/277935",
+        "2/13",
+        "54/89",
+        "9809/55587",
+        "3/16",
+        "2318975/79155888",
+        "254329/370580",
+        "17/60",
+        "1688/55587"
+      ],
+      "welfare": "16402945471/11562096"
+    }
+  },
+  "Game_3_20_9": {
+    "max": {
+      "probabilities_in_support_order": [
+        "1",
+        "1",
+        "1"
+      ],
+      "welfare": "1624"
+    },
+    "min": {
+      "probabilities_in_support_order": [
+        "256688/289987",
+        "33299/289987",
+        "164519/289987",
+        "125468/289987",
+        "146830/289987",
+        "143157/289987"
+      ],
+      "welfare": "401381490/289987"
+    }
+  }
+}

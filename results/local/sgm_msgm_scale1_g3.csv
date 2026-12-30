@@ -1,0 +1,3 @@
+instance,n,m,status,time,sgm_cpu_time,iters,backtracks,certified,max_regret,welfare,support
+KP_3_200_1_s5001,3,200,time_limit,360.0113,,,,,,,
+KP_3_200_2_s5002,3,200,time_limit,360.0084,,,,,,,

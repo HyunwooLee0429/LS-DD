@@ -1,0 +1,1 @@
+{"status": "TimeLimit", "error": "", "wall": 300.144054542, "zero_wallclock": 300.14405375, "iterations": 2, "pure": false, "social_welfare_zero": 6.7903865311e-313, "x": [[], []], "stderr_tail": "PATH termination 1 (n=2403, nnz=6331)\nPATH termination 1 (n=2404, nnz=7125)\n"}

@@ -1,0 +1,4 @@
+instance,n,m,status,time,welfare,bound,certified,max_regret,pdo_welfare,esgm_welfare,start,start_accepted
+Game_3_40_4,3,40,NE_nonoptimal,300.53,3314.35,3822.96,True,0.0e+00,3314.35,,pdo,True
+Game_3_40_5,3,40,NE_nonoptimal,300.10,3261.25,3482.44,True,1.7e-11,3260.84,3260.36,pdo,True
+Game_3_40_6,3,40,NE_nonoptimal,300.55,2968.75,3418.43,True,0.0e+00,2968.75,2947.46,pdo,True

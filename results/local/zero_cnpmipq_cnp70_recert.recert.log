@@ -1,0 +1,14 @@
+Game_2_80_2 True 0.00e+00 in_hull|in_hull
+Game_2_80_4 True 3.59e-11 in_hull|in_hull
+Game_2_80_5 True 2.27e-13 in_hull|in_hull
+Game_2_80_6 True 2.27e-13 in_hull|in_hull
+Game_2_80_8 True 0.00e+00 in_hull|in_hull
+Game_2_100_0 True 0.00e+00 in_hull|in_hull
+Game_2_100_1 True 0.00e+00 in_hull|in_hull
+Game_2_100_3 False 2.18e-01 outside_hull|in_hull
+Game_2_100_4 False 3.21e-03 outside_hull|in_hull
+Game_2_100_5 True 9.09e-13 in_hull|in_hull
+Game_2_100_6 True 0.00e+00 in_hull|in_hull
+Game_2_100_8 True 1.36e-12 in_hull|in_hull
+Game_3_20_4 False 1.69e-03 in_hull|outside_hull|in_hull
+certified 13 rows

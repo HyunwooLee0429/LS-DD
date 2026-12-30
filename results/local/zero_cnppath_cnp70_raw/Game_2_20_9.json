@@ -1,0 +1,1 @@
+{"status": "NashEqFound", "error": "", "wall": 0.003765292, "zero_wallclock": 0.003764417, "iterations": 3, "pure": false, "social_welfare_zero": -987, "x": [[1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1], [1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1]]}

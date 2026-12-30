@@ -1,0 +1,143 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3fd2136f..2ac7a3b5 100755
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,11 +46,12 @@ set(ZERO_DEP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib")
+ # CUSTOM HINTS FOR DEPENDENCIES
+ #######################################
+ SET(ZERO_GUROBIHINT "" CACHE STRING "Hint for the Gurobi Path")
++SET(ZERO_DEPS_PREFIX "/opt/homebrew" CACHE STRING "Prefix of armadillo, boost, coin-or (replaces conda)")
+ set(GUROBI_DIR "/home/gurobi/10.0.0/linux64/" "/Library/gurobi1000/macos_universal2" "C:\\dev\\gurobi1000\\win64" ${ZERO_GUROBIHINT})
+ set(PATH_DIR "${ZERO_DEP_DIR}/path")
+ set(CONDA_ENV "${ZERO_DEP_DIR}/conda")
+ set(SCIP_ROOT_DIR "${CONDA_ENV}")
+-set(COIN_HINT "${CONDA_ENV}")
++set(COIN_HINT "${ZERO_DEPS_PREFIX}")
+ 
+ # Get Conda
+ find_package(Conda REQUIRED)
+@@ -66,19 +67,16 @@ while (ZERO_LOOP)
+         execute_process(COMMAND conda install -c conda-forge --prefix ${CONDA_ENV} armadillo coin-or-cgl boost rapidjson coin-or-osi -y)
+         set(ZERO_INSTALL_DEPS OFF)
+     endif ()
+-    set(CONDA_INCLUDE_DIR "${CONDA_ENV}/include")
++    set(CONDA_INCLUDE_DIR "${ZERO_DEPS_PREFIX}/include")
+ 
+     # Boost
+-    set(Boost_NO_SYSTEM_PATHS ON)
+-    set(BOOST_ROOT "${CONDA_ENV}")
+-    set(Boost_NO_CMAKE ON)
+-    find_package(Boost COMPONENTS program_options unit_test_framework HINTS ${CONDA_ENV} PATHS ${CONDA_ENV} NO_DEFAULT_PATH)
++    find_package(Boost CONFIG COMPONENTS program_options unit_test_framework HINTS ${ZERO_DEPS_PREFIX})
+     # Gurobi
+     find_package(GUROBI)
+     # Path
+     find_package(PATH)
+     # Armadillo
+-    find_package(Armadillo HINTS ${CONDA_ENV} PATHS ${CONDA_ENV} NO_DEFAULT_PATH)
++    find_package(Armadillo HINTS ${ZERO_DEPS_PREFIX})
+     # CoinUtils and CGL
+     find_package(Coin)
+     # Scip
+@@ -87,7 +85,7 @@ while (ZERO_LOOP)
+         set(ZERO_LOOP OFF)
+         set(ZERO_INSTALL_DEPS OFF)
+     else ()
+-        set(ZERO_INSTALL_DEPS ON)
++        message(FATAL_ERROR "missing dependency (Boost ${Boost_FOUND} Gurobi ${GUROBI_FOUND} PATH ${PATH_FOUND} Armadillo ${Armadillo_FOUND} Coin ${Coin_FOUND})")
+     endif ()
+ endwhile ()
+ 
+@@ -229,4 +227,7 @@ message("\tArmadillo (lib):\t\t${ARMADILLO_LIBRARIES}")
+ message("\tCoin (lib):\t\t${COIN_UTILS} ${COIN_CGL} ${COIN_OSI}")
+ message("\tCoin (include):\t\t${COIN_INCLUDE_DIR}")
+ message("\tPATH (include):\t${PATH_INCLUDE_DIR}")
+-message("\tPATH (library):\t${PATH_LIBRARY}")
+\ No newline at end of file
++message("\tPATH (library):\t${PATH_LIBRARY}")
++# mixed-nash-IPG benchmark driver (added by tools/zero/build_zero.sh)
++add_executable(zero_ipg ${ZERO_IPG_DRIVER})
++target_link_libraries(zero_ipg ZERO)
+diff --git a/cmake/FindCoin.cmake b/cmake/FindCoin.cmake
+index 13459b63..e2346b87 100644
+--- a/cmake/FindCoin.cmake
++++ b/cmake/FindCoin.cmake
+@@ -20,7 +20,7 @@ find_library(
+         PATH_SUFFIXES lib)
+ 
+ 
+-find_path(COIN_INCLUDE_DIR coin/CglConfig.h HINTS ${COIN_HINT} PATH_SUFFIXES include)
++find_path(COIN_INCLUDE_DIR coin/CglConfig.h HINTS ${CMAKE_CURRENT_SOURCE_DIR}/lib/conda ${COIN_HINT} PATH_SUFFIXES include)
+ 
+ include(FindPackageHandleStandardArgs)
+ find_package_handle_standard_args(Coin DEFAULT_MSG COIN_CGL)
+diff --git a/cmake/FindGUROBI.cmake b/cmake/FindGUROBI.cmake
+index 58c6fd89..5f086ee1 100644
+--- a/cmake/FindGUROBI.cmake
++++ b/cmake/FindGUROBI.cmake
+@@ -7,7 +7,7 @@ find_path(
+ 
+ find_library(
+   GUROBI_LIBRARY
+-  NAMES gurobi gurobi100 gurobi1000 gurobi
++  NAMES gurobi gurobi120 gurobi110 gurobi100 gurobi1000
+   HINTS ${GUROBI_DIR} $ENV{GUROBI_HOME}
+   PATH_SUFFIXES lib)
+ 
+diff --git a/src/games/algorithms/IPG/ipg_cutandplay.cpp b/src/games/algorithms/IPG/ipg_cutandplay.cpp
+index e0c0a86a..02057c2a 100644
+--- a/src/games/algorithms/IPG/ipg_cutandplay.cpp
++++ b/src/games/algorithms/IPG/ipg_cutandplay.cpp
+@@ -82,7 +82,7 @@ bool Algorithms::IPG::IPG_Player::addCuts(const arma::sp_mat &LHS, const arma::v
+   arma::vec    RHSClean = Utils::clearVector(RHS, 1e-6, 1 - 1e-6);
+   unsigned int newCuts  = LHS.n_rows;
+   unsigned int cuts     = this->CutPool_A.n_rows;
+-  int          nCols    = this->CutPool_A.n_cols < 1 ? LHSClean.size() : this->CutPool_A.n_cols;
++  int          nCols    = this->CutPool_A.n_cols < 1 ? LHSClean.n_cols : this->CutPool_A.n_cols;
+ 
+   // Add the constraints to the cut pool
+   this->CutPool_A.resize(cuts + newCuts, nCols);
+diff --git a/src/mathopt/mp_param/ip_param.cpp b/src/mathopt/mp_param/ip_param.cpp
+index 34a04a58..e9ebc500 100644
+--- a/src/mathopt/mp_param/ip_param.cpp
++++ b/src/mathopt/mp_param/ip_param.cpp
+@@ -344,7 +344,7 @@ unsigned int MathOpt::IP_Param::KKT(arma::sp_mat &M, arma::sp_mat &N, arma::vec
+ 							  //  join_rows(A, B) is same as [A B] in Matlab
+ 		arma::join_rows(this->Q, this->getB(true).t()),
+ 		arma::join_rows(-this->getB(true),
+-							 arma::zeros<arma::sp_mat>(this->numConstr, this->numConstr)));
++							 arma::zeros<arma::sp_mat>(this->getB(true).n_rows, this->getB(true).n_rows)));
+   N = arma::join_cols(this->C, -this->getA(true));
+   q = arma::join_cols(this->c, arma::join_cols(this->b, this->b_bounds));
+   ZEROAssert(M.n_cols == (numVars + numConstr + this->B_bounds.n_rows));
+diff --git a/src/mathopt/mp_param/qp_param.cpp b/src/mathopt/mp_param/qp_param.cpp
+index 170af336..c1efe996 100644
+--- a/src/mathopt/mp_param/qp_param.cpp
++++ b/src/mathopt/mp_param/qp_param.cpp
+@@ -143,7 +143,7 @@ unsigned int MathOpt::QP_Param::KKT(arma::sp_mat &M, arma::sp_mat &N, arma::vec
+ 							  //  join_rows(A, B) is same as [A B] in Matlab
+ 		arma::join_rows(this->Q, this->getB(true).t()),
+ 		arma::join_rows(-this->getB(true),
+-							 arma::zeros<arma::sp_mat>(this->numConstr, this->numConstr)));
++							 arma::zeros<arma::sp_mat>(this->getB(true).n_rows, this->getB(true).n_rows)));
+ 
+   ZEROAssert(M.n_cols == (numVars + numConstr + this->B_bounds.n_rows));
+   N = arma::join_cols(this->C, -this->getA(true));
+diff --git a/src/solvers/PathSolver.cpp b/src/solvers/PathSolver.cpp
+index ab303458..24547056 100644
+--- a/src/solvers/PathSolver.cpp
++++ b/src/solvers/PathSolver.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ extern "C" {
+ #include "License.h"
+ #include "MCP_Interface.h"
+@@ -224,6 +225,8 @@ int Solvers::PATH::CreateLMCP(int    n,
+   }
+ 
+ 
++  if (std::getenv("ZERO_PATH_DEBUG"))
++	 fprintf(stderr, "PATH termination %d (n=%d, nnz=%d)\n", static_cast<int>(termination), n, m_nnz);
+   switch (termination) {
+   case MCP_Solved: {
+ 	 this->status = ZEROStatus::Solved;
