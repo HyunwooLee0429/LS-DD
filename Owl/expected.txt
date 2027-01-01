@@ -1,0 +1,11 @@
+Unmatched 6736 ['range', 3, 20, 67, 'minSW', 1800]
+Certified within 600 seconds
+2 20 {'full': 50, 'msgm': 50, 'sgm': 50}
+2 40 {'full': 50, 'msgm': 49, 'sgm': 49}
+2 80 {'full': 50, 'msgm': 34, 'sgm': 32}
+3 20 {'full': 50, 'msgm': 48, 'sgm': 48}
+3 40 {'full': 50, 'msgm': 35, 'sgm': 32}
+Verified profiles 599
+2 20 complete pairs 100 distinct 80
+3 10 complete pairs 100 distinct 83
+3 20 complete pairs 99 distinct 92

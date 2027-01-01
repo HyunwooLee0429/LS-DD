@@ -24,6 +24,24 @@ python3 table5_ablation/audit.py .          # check the separate tests behind Ta
 python3 experiments/summarize_local.py      # print the tables from the records
 ```
 
+## Reproduce the independent Owl samples
+
+For Section 7 and the “Independent samples” paragraph in Appendix D (EC.4 in the journal supplement),
+use Python 3.12 or newer with NumPy. From the repository root, run
+
+```sh
+(cd Owl && python3 check.py)
+```
+
+Compare with [Owl/expected.txt](Owl/expected.txt). The first line identifies the excluded welfare record (6736).
+The script regenerates 550 games and checks the input hashes for all 1,350 runs without Gurobi.
+
+- On 250 games at 600 seconds, the records show 250 numerical successes for L-SGM, 216 for m-SGM and 211 for SGM.
+- On 300 separate games, exact checks confirm 599 welfare profiles. Of 299 complete pairs, 255 have
+  distinct welfare values. This establishes a lower bound of 255 out of 300, without assuming global optimality.
+
+See [Owl/README.md](Owl/README.md) for timing conventions, certificate checks and licensed solver reruns.
+
 ## Run the methods
 
 Optimization needs Gurobi with a license that is not limited in size.
@@ -52,7 +70,8 @@ print(certify(game, mne), best.stats["welfare_claimed"])
 | `code/ipgsolve` | L-SGM (`double_oracle.py`, `lemke.py`), decision diagrams (`dd.py`), reductions (`reduce.py`), the exact formulation (`dd_game.py`), our implementation of eSGM (`esgm.py`), and the check of an MNE (`verify.py`) |
 | `experiments` | scripts that run the methods and print the tables |
 | `instances` | the games |
-| `results` | records of all runs, with the machine, the versions and the command of each |
+| `Owl` | independent samples on Virginia Tech’s Owl cluster, verification and solver reruns |
+| `results` | records of local runs, with the machine, the versions and the command of each |
 | `table5_ablation` | the tests of Table 5 with only one of the two changes |
 | `tools` | changes to the public codes of SGM and ZERO, and how to build them |
 | `tests` | tests |
@@ -71,8 +90,9 @@ print(certify(game, mne), best.stats["welfare_claimed"])
 | 6 | `check_endpoints.py` | `results/endpoints` |
 | Supplement: CnP-PATH on larger games, lot sizing | `summarize_local.py`, 2L and 3L | `results/local` |
 | Supplement: eSGM-WM, limit of one hour, diagram sizes | `summarize_supplement.py` | `results/local/{esgm_wm,pilot}_*` |
+| Independent samples | `Owl/check.py` from inside `Owl` | `Owl/runs`, `Owl/replay` |
 
-The scripts are in `experiments`. All runs were made on an Apple M4 Pro with Gurobi 12.0.3 and one thread per run. The
+The local scripts are in `experiments`. The local runs were made on an Apple M4 Pro with Gurobi 12.0.3 and one thread per run. The
 commit identifiers in the records refer to the repository in which the code was developed.
 
 ## Sources and licenses
